@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: restaurantes-db
+    environment:
+      POSTGRES_DB: restaurantes
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+    ports:
+      - "5432:5432"
+
+  app:
+    build: .
+    container_name: restaurantes-app
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/restaurantes
+      SPRING_DATASOURCE_USERNAME: admin
+      SPRING_DATASOURCE_PASSWORD: admin123
+    depends_on:
+      - postgres
